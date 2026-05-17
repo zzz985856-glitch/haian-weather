@@ -5,31 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
 <title>海安天气预报 - 城东镇</title>
 <style>
-/* ========== 全局重置 & 基础变量 ========== */
+/* ========== 全局 & 变量 ========== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#FFF9F0;
-  --card-bg:#FFFFFF;
-  --text:#1A1A1A;
-  --text-light:#555;
-  --accent:#FF6B00;
-  --blue:#2B7BE8;
-  --green:#2ECC71;
-  --red:#E74C3C;
-  --shadow:0 4px 20px rgba(0,0,0,0.08);
-  --radius:20px;
+  --bg:#FFF9F0;--card-bg:#FFF;--text:#1A1A1A;--text-light:#555;
+  --accent:#FF6B00;--blue:#2B7BE8;--green:#2ECC71;--red:#E74C3C;
+  --shadow:0 4px 20px rgba(0,0,0,0.08);--radius:20px;
   --font:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
 }
 html{font-size:clamp(16px,2.2vw,24px)}
-body{
-  font-family:var(--font);
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.5;
-  padding:16px;
-  min-height:100vh;
-  -webkit-font-smoothing:antialiased;
-}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.5;padding:16px;min-height:100vh;-webkit-font-smoothing:antialiased}
 .card{background:var(--card-bg);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:20px}
 .section-title{font-size:1.15rem;font-weight:700;color:var(--text-light);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #F0E8DC}
 
@@ -41,7 +26,7 @@ body{
 
 /* ========== 当前天气 ========== */
 .current-weather{text-align:center;padding:30px 20px;position:relative;overflow:hidden}
-.current-weather .weather-icon-box{width:160px;height:140px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;position:relative}
+.current-weather .weather-icon-box{width:160px;height:140px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
 .current-weather .temp-box{display:inline-flex;align-items:flex-start;justify-content:center;margin-bottom:4px}
 .current-weather .temp-now{font-size:5rem;font-weight:900;line-height:1;color:var(--text)}
 .current-weather .temp-unit{font-size:2rem;font-weight:700;color:var(--text-light);margin-top:8px}
@@ -84,45 +69,6 @@ body{
 .week-row .day-temps-small .low{color:var(--blue);margin-left:8px}
 .week-row .day-desc-small{text-align:right;color:var(--text-light);font-size:0.95rem}
 
-/* ========== 托管/配置说明页面 ========== */
-.guide-box{
-  background:#FFF3E0;
-  border:2px solid #FFE0B2;
-  border-radius:var(--radius);
-  padding:28px;
-  margin:20px 0;
-  max-width:700px;
-  margin-left:auto;
-  margin-right:auto;
-}
-.guide-box h2{font-size:1.3rem;margin-bottom:16px;color:#E65100}
-.guide-box .step{
-  background:#FFF8E1;
-  border:2px dashed #FFB74D;
-  border-radius:12px;
-  padding:20px;
-  margin:16px 0;
-  font-size:1rem;
-  line-height:1.8;
-}
-.guide-box .step strong{color:#E65100}
-.guide-box .code{background:#2D2D2D;color:#F8F8F2;padding:12px 16px;border-radius:8px;font-family:monospace;font-size:0.95rem;display:inline-block;margin:6px 0;word-break:break-all}
-.guide-box .key-input-area{
-  margin:16px 0;
-  padding:16px;
-  background:#FFF8E1;
-  border-radius:12px;
-  border:2px dashed #FFB74D;
-}
-.guide-box .key-input-area label{display:block;font-weight:700;font-size:1.1rem;margin-bottom:8px}
-.guide-box .key-input-area input[type=text]{width:100%;padding:14px 16px;font-size:1.1rem;border:2px solid #FFB74D;border-radius:10px;font-family:monospace}
-.guide-box .key-input-area button{
-  margin-top:12px;padding:14px 36px;font-size:1.2rem;font-weight:700;background:var(--accent);color:#fff;border:none;border-radius:12px;cursor:pointer
-}
-.guide-box .key-input-area .btn-test{background:var(--blue)}
-.guide-box .key-input-area .btn-test:hover{background:#1A5FC7}
-.guide-box .key-input-area button:hover{background:#E06000}
-
 /* ========== 加载/错误 ========== */
 .loading{text-align:center;padding:60px 20px;font-size:1.3rem;color:#999}
 .loading .spinner{display:inline-block;width:48px;height:48px;border:5px solid #F0E8DC;border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin-bottom:16px}
@@ -131,11 +77,12 @@ body{
 .error-card .err-icon{font-size:3rem;margin-bottom:12px}
 .error-card .err-title{font-size:1.4rem;font-weight:700;color:#C62828;margin-bottom:8px}
 .error-card .err-detail{font-size:1rem;color:#777;line-height:1.6}
+.retry-btn{display:inline-block;margin-top:16px;padding:12px 32px;font-size:1.1rem;font-weight:700;background:var(--accent);color:#fff;border:none;border-radius:12px;cursor:pointer}
 
 /* ========== 页脚 ========== */
 .footer{text-align:center;padding:20px 0 10px;font-size:0.75rem;color:#BBB}
 
-/* ========== 天气动画（保持不变） ========== */
+/* ========== 天气动画 ========== */
 .weather-anim{width:150px;height:130px;position:relative;margin:0 auto}
 .anim-sunny .sun{width:70px;height:70px;background:radial-gradient(circle,#FFD93D,#FF8C00);border-radius:50%;position:absolute;top:25px;left:40px;box-shadow:0 0 40px rgba(255,200,0,0.5),0 0 80px rgba(255,200,0,0.2);animation:pulse-glow 3s ease-in-out infinite}
 .anim-sunny .ray{position:absolute;top:50%;left:50%;width:4px;height:18px;background:#FFB300;border-radius:4px;transform-origin:2px 45px;opacity:0.7}
@@ -192,7 +139,6 @@ body{
 .anim-snow .snow-cloud::before{content:'';width:55px;height:55px;background:#CFD8DC;border-radius:50%;position:absolute;top:-22px;left:18px}
 .anim-snow .snow-cloud::after{content:'';width:42px;height:42px;background:#B0BEC5;border-radius:50%;position:absolute;top:-14px;left:55px}
 .snow-flake{position:absolute;width:8px;height:8px;background:white;border-radius:50%;box-shadow:0 0 6px rgba(255,255,255,0.8);z-index:1;animation:snow-fall 4s linear infinite}
-.snow-flake::after{content:'❄';font-size:10px;position:absolute;top:-3px;left:-2px;opacity:0.6}
 .snow-flake:nth-child(2){left:30px;animation-delay:0s;animation-duration:3.5s}
 .snow-flake:nth-child(3){left:50px;animation-delay:1s;animation-duration:4.5s}
 .snow-flake:nth-child(4){left:70px;animation-delay:0.5s;animation-duration:3.8s}
@@ -226,87 +172,12 @@ body{
 </head>
 <body>
 
-<!-- ============================================================ -->
-<!-- 配置/设置界面（首次使用显示） -->
-<!-- ============================================================ -->
-<div id="guideSection" class="guide-box" style="display:block">
-  <h2>🌤 海安天气预报 — 首次设置</h2>
-  <p style="font-size:1.1rem;margin-bottom:16px">
-    这个页面需要免费注册「和风天气」API 才能获取天气数据。<br>
-    注册后把 Key 填到下面就可以了，一次操作永久使用。
-  </p>
-
-  <!-- 步骤说明 -->
-  <div class="step" id="stepRegister">
-    <strong>第1步：去和风天气官网注册账号</strong><br>
-    ① 用手机浏览器访问 <strong>dev.qweather.com</strong><br>
-    ② 点「注册」，用手机号注册<br>
-    ③ 登录后进入「控制台」，点「实名认证」，用身份证免费认证（几分钟通过）<br>
-    ④ 认证后，点「项目管理」→「创建项目」→ 名称随便填 →「免费订阅」→「创建」<br>
-    ⑤ 在项目里点「创建 Key」→ 名称随便填 → 类型选「Web API」→ 创建<br>
-    ⑥ 你会看到一串 <strong>32位的密钥（Key）</strong>，复制它
-  </div>
-
-  <div class="step" id="stepWhitelist">
-    <strong>第2步：添加域名白名单（这一步很关键！）</strong><br>
-    ① 在刚才创建好的 Key 列表右侧，点「设置」<br>
-    ② 找到「域名白名单」，填入你托管网页的域名。<br>
-    ③ 如果是上传到 <strong>GitHub Pages</strong>，填你对应的域名，例如：<br>
-       <span class="code">你的用户名.github.io</span><br>
-    ④ 如果是用 <strong>Vercel</strong>，填：<br>
-       <span class="code">你的项目名.vercel.app</span><br>
-    ⑤ 如果不确定，可以先填 <code>*</code>（允许所有域名），后期再改。<br>
-    <span style="color:#BF360C;font-weight:600">⚠️ 不设置白名单的话，API 会报 403 错误！</span>
-  </div>
-
-  <div class="step" id="stepFillKey">
-    <strong>第3步：把 Key 填到下面，然后点「保存设置并发布」</strong>
-  </div>
-
-  <div class="key-input-area">
-    <label>🔑 请粘贴你的和风天气 API Key：</label>
-    <input type="text" id="apiKeyInput" placeholder="例如：a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4">
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
-      <button class="btn-test" onclick="testApiKey()">🔍 测试连接</button>
-      <button onclick="saveApiKey()">💾 保存设置并查看天气</button>
-    </div>
-    <div id="testResult" style="margin-top:12px;padding:12px 16px;border-radius:10px;font-size:1rem;display:none"></div>
-    <p style="margin-top:10px;font-size:0.9rem;color:#888">
-      先点「测试连接」确认 Key 有效，再保存。<br>
-      Key 会保存在这个浏览器的存储中，以后再次打开不需要重新填写。
-    </p>
-  </div>
-
-  <div class="step" id="stepPublish">
-    <strong>第4步：把文件放到网上，让老人用手机打开</strong><br>
-    这个页面不能直接双击打开，需要先放到网上（免费）。<br><br>
-    <strong>方法一：用 GitHub Pages（推荐，免费且国内能访问）</strong><br>
-    ① 打开 <a href="https://github.com" target="_blank">github.com</a> 注册账号<br>
-    ② 点「+」→「New repository」，名称随便填（比如 <code>weather</code>）→ 选 Public →「Create repository」<br>
-    ③ 把本文件（haian-weather.html）拖到网页上，点「Commit changes」<br>
-    ④ 点「Settings」→ 左侧「Pages」→「Branch」选 main →「Save」<br>
-    ⑤ 等待2分钟，访问：<span class="code">https://你的用户名.github.io/仓库名/haian-weather.html</span><br>
-    ⑥ 把上面这个链接发给老人，他们点开就能看天气了！<br><br>
-    <strong>方法二：用 Vercel（更简单）</strong><br>
-    ① 打开 <a href="https://vercel.com" target="_blank">vercel.com</a>，用 GitHub 登录<br>
-    ② 点「Add New」→「Project」→ 选你刚建的 GitHub 仓库 →「Deploy」<br>
-    ③ 等几十秒，Vercel 会给一个链接，把这个链接发给老人即可。<br><br>
-    <span style="color:#BF360C;font-weight:600">⚠️ 发布后，记得回第2步检查域名白名单要包含你的发布域名！</span>
-  </div>
-
-  <div style="background:#E8F5E9;border:2px solid #A5D6A7;border-radius:12px;padding:18px;margin-top:18px;text-align:center;font-size:1.05rem">
-    <strong>✅ 再总结一下流程：</strong><br>
-    注册和风天气 → 实名认证 → 创建 Key → 设置白名单 →<br>
-    填 Key 到本页面 → 保存 → 上传到 GitHub → 把网址发给老人
-  </div>
-</div>
-
 <!-- ===== 天气预报主页面 ===== -->
-<div id="weather-container" style="display:none">
+<div id="weather-container">
   <div class="header fade-in">
     <h1>🌤 海安天气预报</h1>
     <div class="sub">中国 · 江苏省南通市 · 海安市城东镇</div>
-    <div class="update-time" id="updateTimeDisplay">更新中...</div>
+    <div class="update-time" id="updateTimeDisplay">加载中...</div>
   </div>
 
   <div class="card current-weather fade-in">
@@ -365,350 +236,61 @@ body{
   </div>
 
   <div class="footer">
-    数据来源：和风天气 | 每 30 分钟自动更新<br>
+    数据来源：彩云天气 | 每 30 分钟自动更新<br>
     海安市城东镇 · Made with ❤️ for grandparents
   </div>
 </div>
 
 <script>
 /* ================================================================
-   配置区 - 你也可以直接在这里填写 API Key
-   ================================================================
-   如果你不想用上面的输入框，也可以直接把 Key 填到下面这行的
-   引号中间，然后把网页上传到服务器，老人打开就能直接用。
-   例如：const CONFIG_API_KEY = 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4';
-   留空的话，页面上方会出现设置界面引导你填写。
+   配置
    ================================================================ */
-const CONFIG_API_KEY = '';
-
-const CONFIG_LON = '120.50';
-const CONFIG_LAT = '32.53';
-const CONFIG_LOCATION = CONFIG_LON + ',' + CONFIG_LAT;
-const API_BASE = 'https://devapi.qweather.com/v7';
-
-// ================================================================
-// 以下是核心代码，不用修改
-// ================================================================
-
-function getApiKey(){
-  try {
-    const saved = localStorage.getItem('haian_weather_key');
-    if(saved) return saved;
-  } catch(e){}
-  if(CONFIG_API_KEY) return CONFIG_API_KEY;
-  return '';
-}
-
-function saveApiKey(){
-  const key = document.getElementById('apiKeyInput').value.trim();
-  if(!key || key.length < 10){
-    alert('请输入有效的 API Key（32 位英文数字混合）');
-    return;
-  }
-  try { localStorage.setItem('haian_weather_key', key); } catch(e){
-    alert('浏览器存储不可用，请改用代码中硬编码的方式填写 Key（见 JS 开头的说明）');
-    return;
-  }
-  document.getElementById('guideSection').style.display = 'none';
-  document.getElementById('weather-container').style.display = 'block';
-  loadAllWeather();
-}
-
-async function testApiKey(){
-  const key = document.getElementById('apiKeyInput').value.trim();
-  const resultDiv = document.getElementById('testResult');
-  if(!key || key.length < 10){
-    resultDiv.style.display = 'block'; resultDiv.style.background = '#FFEBEE'; resultDiv.style.color = '#C62828';
-    resultDiv.innerHTML = '❌ Key 格式不对，请检查是否完整复制了 32 位密钥';
-    return;
-  }
-  resultDiv.style.display = 'block'; resultDiv.style.background = '#FFF8E1'; resultDiv.style.color = '#795548';
-  resultDiv.innerHTML = '⏳ 正在测试连接，请稍候...';
-  try {
-    const resp = await fetch('https://devapi.qweather.com/v7/weather/now?location=' + CONFIG_LOCATION + '&key=' + encodeURIComponent(key));
-    const data = await resp.json();
-    if(data.code === '200'){
-      resultDiv.style.background = '#E8F5E9'; resultDiv.style.color = '#2E7D32';
-      resultDiv.innerHTML = '✅ 连接成功！当前温度：' + (data.now?.temp || '--') + '°C，天气：' + (data.now?.text || '--');
-    } else {
-      const errTitle = data.error?.title || data.error?.detail || ('错误码: ' + data.code);
-      resultDiv.style.background = '#FFEBEE'; resultDiv.style.color = '#C62828';
-      let advice = '';
-      if(errTitle.includes('Host') || errTitle.includes('host') || errTitle.includes('域名')){
-        advice = '<br><br>💡 <strong>原因：域名白名单未设置！</strong>请去和风天气控制台的 Key 设置中，添加你的托管域名。';
-      } else if(data.code === '403'){
-        advice = '<br><br>💡 可能原因：Key 无效、未实名认证、或域名白名单未设置。';
-      }
-      resultDiv.innerHTML = '❌ 连接失败：' + errTitle + advice;
-    }
-  } catch(e){
-    resultDiv.style.background = '#FFEBEE'; resultDiv.style.color = '#C62828';
-    resultDiv.innerHTML = '❌ 网络错误：' + (e.message || '未知错误');
-  }
-}
-
-function isKeySet(){ return getApiKey().length > 0; }
-
-/* ---------- 中国时区日期 ---------- */
-function getTodayChina(){
-  const now = new Date();
-  const chinaOffset = 8 * 60;
-  const localOffset = now.getTimezoneOffset();
-  const c = new Date(now.getTime() + (localOffset + chinaOffset) * 60000);
-  return c.getUTCFullYear() + '-' + String(c.getUTCMonth()+1).padStart(2,'0') + '-' + String(c.getUTCDate()).padStart(2,'0');
-}
-
-/* ---------- 初始化 ---------- */
-function initSetup(){
-  if(isKeySet()){
-    document.getElementById('guideSection').style.display = 'none';
-    document.getElementById('weather-container').style.display = 'block';
-    loadAllWeather();
-  }
-}
-
-/* ---------- API 请求 ---------- */
-async function fetchWeatherApi(endpoint, params){
-  const key = getApiKey();
-  if(!key) return {error: 'Key 为空'};
-  const url = endpoint + '?' + new URLSearchParams({...params, key});
-  try {
-    const resp = await fetch(url);
-    let data;
-    try { data = await resp.json(); } catch(e){ return {error: 'API 返回数据异常, HTTP ' + resp.status}; }
-    if(data.code === '200') return data;
-    const err = data.error?.title || data.error?.detail || ('错误码: ' + data.code);
-    return {error: err};
-  } catch(e){
-    return {error: '网络请求失败: ' + (e?.message || '未知错误')};
-  }
-}
-
-/* ---------- 加载所有天气 ---------- */
-async function loadAllWeather(){
-  const all = await Promise.all([
-    fetchWeatherApi(API_BASE + '/weather/now', {location: CONFIG_LOCATION}),
-    fetchWeatherApi(API_BASE + '/weather/7d',  {location: CONFIG_LOCATION}),
-    fetchWeatherApi(API_BASE + '/weather/24h', {location: CONFIG_LOCATION}),
-    fetchWeatherApi(API_BASE + '/minutely/5m', {location: CONFIG_LOCATION})
-  ]);
-
-  const [nowData, dailyData, hourlyData, minutelyData] = all;
-  const allFailed = all.every(r => !r || r.error);
-  if(allFailed){
-    const errors = all.filter(r => r && r.error).map(r => r.error);
-    showError('天气数据获取失败',
-      (errors.length ? 'API 返回错误：' + errors.join('；') : '请检查网络连接') +
-      '<br><br>💡 <strong>提示：</strong>请确认 Key 已正确填写，并已在和风天气控制台完成「实名认证」和「域名白名单」设置。');
-    return;
-  }
-
-  if(nowData && !nowData.error) renderCurrent(nowData);
-  if(dailyData && !dailyData.error) renderTodayTom(dailyData);
-  if(dailyData && !dailyData.error) renderWeek(dailyData);
-  if(minutelyData && !minutelyData.error) renderRain(minutelyData, hourlyData);
-
-  const ut = nowData?.updateTime || dailyData?.updateTime || '';
-  if(ut){
-    const t = new Date(ut);
-    const pad = n => String(n).padStart(2,'0');
-    document.getElementById('updateTimeDisplay').textContent =
-      '数据更新：' + t.getFullYear() + '-' + pad(t.getMonth()+1) + '-' + pad(t.getDate()) +
-      ' ' + pad(t.getHours()) + ':' + pad(t.getMinutes());
-  }
-}
+const PROXY_BASE = 'https://weather-proxy.zzz985856.workers.dev';
+const LOCATION = '120.50,32.53';
 
 /* ================================================================
-   渲染各模块
+   核心 API
    ================================================================ */
 
-function renderCurrent(data){
-  const now = data.now;
-  if(!now) return;
-  document.getElementById('tempNow').textContent = now.temp || '--';
-  document.getElementById('weatherDesc').textContent = now.text || '--';
-  document.getElementById('feelsLike').textContent = now.feelsLike ? '体感 ' + now.feelsLike + '°C' : '';
-  setAnim('weatherAnim', now.icon, now.text);
+// 彩云天气 skycon 码表 → 中文描述
+const SKYCON_MAP = {
+  CLEAR_DAY: '晴天', CLEAR_NIGHT: '晴天',
+  PARTLY_CLOUDY_DAY: '多云转晴', PARTLY_CLOUDY_NIGHT: '多云转晴',
+  CLOUDY: '阴天', OVERCAST: '阴天',
+  LIGHT_HAZE: '轻度雾霾', MODERATE_HAZE: '中度雾霾', HEAVY_HAZE: '重度雾霾',
+  LIGHT_RAIN: '小雨', MODERATE_RAIN: '中雨', HEAVY_RAIN: '大雨', STORM_RAIN: '暴雨',
+  LIGHT_SNOW: '小雪', MODERATE_SNOW: '中雪', HEAVY_SNOW: '大雪', STORM_SNOW: '暴雪',
+  DUST: '浮尘', SAND: '沙尘', WIND: '大风', FOG: '雾', THUNDER_SHOWER: '雷阵雨', HAIL: '冰雹'
+};
+
+// skycon → emoji
+function getEmoji(skycon){
+  const m = {
+    CLEAR_DAY:'☀️', CLEAR_NIGHT:'🌙', PARTLY_CLOUDY_DAY:'⛅', PARTLY_CLOUDY_NIGHT:'⛅',
+    CLOUDY:'☁️', OVERCAST:'☁️', LIGHT_HAZE:'🌫️', MODERATE_HAZE:'🌫️', HEAVY_HAZE:'🌫️',
+    LIGHT_RAIN:'🌦', MODERATE_RAIN:'🌧', HEAVY_RAIN:'🌧', STORM_RAIN:'⛈', THUNDER_SHOWER:'⛈',
+    LIGHT_SNOW:'🌨', MODERATE_SNOW:'🌨', HEAVY_SNOW:'🌨', STORM_SNOW:'🌨',
+    DUST:'💨', SAND:'💨', WIND:'💨', FOG:'🌫', HAIL:'🧊'
+  };
+  return m[skycon] || '☀️';
 }
 
-function renderTodayTom(data){
-  const daily = data.daily;
-  if(!daily || daily.length < 1) return;
-  const todayStr = getTodayChina();
-  let today = null, tomorrow = null;
-  for(const d of daily){ if(d.fxDate === todayStr) today = d; }
-  if(!today) today = daily[0];
-  if(daily.length >= 2) tomorrow = daily[1];
-
-  if(today){
-    document.getElementById('todayHigh').textContent = today.tempMax || '--';
-    document.getElementById('todayLow').textContent = today.tempMin || '--';
-    document.getElementById('todayDesc').textContent = today.textDay || '--';
-    document.getElementById('todayIcon').textContent = getEmoji(today.iconDay);
-  }
-  if(tomorrow){
-    document.getElementById('tomorrowHigh').textContent = tomorrow.tempMax || '--';
-    document.getElementById('tomorrowLow').textContent = tomorrow.tempMin || '--';
-    document.getElementById('tomorrowDesc').textContent = tomorrow.textDay || '--';
-    document.getElementById('tomorrowIcon').textContent = getEmoji(tomorrow.iconDay);
-  }
-}
-
-function renderWeek(data){
-  const daily = data.daily;
-  if(!daily || daily.length === 0) return;
-  const weekNames = ['周日','周一','周二','周三','周四','周五','周六'];
-  const todayStr = getTodayChina();
-  let html = '<div class="week-grid">';
-  for(let i = 0; i < daily.length; i++){
-    const d = daily[i];
-    const date = new Date(d.fxDate + 'T00:00:00+08:00');
-    const dow = date.getDay();
-    let label = weekNames[dow];
-    if(d.fxDate === todayStr) label = '今天';
-    else if(i === 1) label = '明天';
-    else if(i === 2) label = '后天';
-    html += '<div class="week-row">' +
-      '<div class="day-name">' + label + '</div>' +
-      '<div class="day-icon-small">' + getEmoji(d.iconDay) + '</div>' +
-      '<div class="day-temps-small"><span class="high">' + (d.tempMax||'--') + '°</span><span class="low">' + (d.tempMin||'--') + '°</span></div>' +
-      '<div class="day-desc-small">' + (d.textDay||'') + '</div></div>';
-  }
-  html += '</div>';
-  document.getElementById('weekForecast').innerHTML = html;
-}
-
-/* ---------- 两小时降雨 ---------- */
-function renderRain(minutelyData, hourlyData){
-  const container = document.getElementById('rainContent');
-  const precip = minutelyData?.minutely;
-  const summary = minutelyData?.summary || '';
-
-  if(precip && Array.isArray(precip) && precip.length > 0){
-    const events = analyzeRain(precip);
-    renderRainTimeline(container, events, summary);
-  } else if(hourlyData?.hourly){
-    renderRainHourly(container, hourlyData.hourly);
-  } else {
-    container.innerHTML = '<div class="rain-summary no-rain">🌤 暂无降雨数据</div>';
-  }
-}
-
-function analyzeRain(arr){
-  const events = [];
-  let started = false, curInt = '';
-  for(let i = 0; i < arr.length; i++){
-    const v = parseFloat(arr[i].precip || arr[i].value || 0);
-    const t = new Date(arr[i].fxTime || arr[i].forecastTime);
-    const min = Math.round((t - Date.now()) / 60000);
-    if(min < -5) continue;
-    if(v > 0 && !started){
-      started = true;
-      curInt = rainLevel(v);
-      events.push({type:'start', time:t, min:Math.max(1,min), inten:curInt, raw:v});
-    }
-    if(started && v > 0){
-      const ni = rainLevel(v);
-      if(ni !== curInt && events.length){
-        events.push({type:'change', time:t, min:Math.max(1,min), inten:ni, raw:v});
-        curInt = ni;
-      }
-    }
-    if(started && v === 0 && i+1 < arr.length){
-      const nv = parseFloat(arr[i+1].precip || arr[i+1].value || 0);
-      if(nv === 0){
-        events.push({type:'stop', time:t, min:Math.max(1,min), raw:0});
-        started = false;
-        break;
-      }
-    }
-  }
-  if(started) events.push({type:'continues', min:120, raw:0});
-  return events;
-}
-
-function rainLevel(v){
-  if(v <= 0.15) return '小雨';
-  if(v <= 0.5) return '中雨';
-  if(v <= 1.0) return '大雨';
-  return '暴雨';
-}
-
-function renderRainTimeline(container, events, summary){
-  if(!events.length || !events.some(e => e.raw > 0.02)){
-    container.innerHTML = '<div class="rain-summary no-rain">☀️ 未来两小时内无降雨</div>';
-    return;
-  }
-  const icons = {'小雨':'🌦','中雨':'🌧','大雨':'🌧','暴雨':'⛈','无雨':'☀️'};
-  let html = '<div class="rain-summary has-rain">🌧 未来两小时有降雨</div><div class="rain-timeline">';
-  for(const e of events){
-    let desc = '', icon = '🌧';
-    if(e.type === 'start'){
-      desc = e.min <= 1 ? '现在开始下' + e.inten : e.min + '分钟后开始下' + e.inten;
-      icon = icons[e.inten] || '🌧';
-    } else if(e.type === 'change'){
-      desc = e.min + '分钟后雨势转为' + e.inten; icon = icons[e.inten] || '🌧';
-    } else if(e.type === 'stop'){ desc = e.min + '分钟后雨停'; icon = '☀️'; }
-    else if(e.type === 'continues'){ desc = '两小时内雨不会停，出门记得带伞'; icon = '☂️'; }
-    html += '<div class="rain-event"><span class="drop-icon">'+icon+'</span><span class="time">'+e.min+'分钟</span><span class="desc">'+desc+'</span></div>';
-  }
-  html += '</div>';
-  if(summary) html = '<div style="font-size:1.1rem;text-align:center;color:var(--text-light);margin-bottom:12px">'+summary+'</div>'+html;
-  container.innerHTML = html;
-}
-
-function renderRainHourly(container, hourly){
-  const now = Date.now();
-  let hasRain = false;
-  const items = [];
-  for(let i = 0; i < Math.min(4, hourly.length); i++){
-    const h = hourly[i];
-    const min = Math.round((new Date(h.fxTime) - now)/60000);
-    if(min < 0) continue;
-    const pop = parseInt(h.pop || '0');
-    if(pop > 30){ hasRain = true; items.push({min, pop, text: h.text}); }
-  }
-  if(!hasRain){
-    container.innerHTML = '<div class="rain-summary no-rain">☀️ 未来两小时内无降雨</div>';
-  } else {
-    let html = '<div class="rain-summary has-rain">🌧 未来两小时可能有降雨</div><div class="rain-timeline">';
-    for(const t of items) html += '<div class="rain-event"><span class="drop-icon">🌧</span><span class="time">'+t.min+'分钟</span><span class="desc">降雨概率 '+t.pop+'%</span></div>';
-    html += '</div>';
-    container.innerHTML = html;
-  }
-}
-
-/* ================================================================
-   天气动画 / Emoji
-   ================================================================ */
-function getEmoji(icon){
-  const c = parseInt(icon);
-  if(c === 100 || c === 150) return '☀️';
-  if(c >= 101 && c <= 103) return '⛅';
-  if(c >= 104) return '☁️';
-  if(c >= 300 && c <= 301) return '🌦';
-  if(c >= 302 && c <= 304) return '⛈️';
-  if(c >= 305 && c <= 316) return '🌧️';
-  if(c >= 400 && c <= 407) return '🌨️';
-  if(c >= 500 && c <= 502) return '🌫️';
-  return '☀️';
-}
-
-function getAnimClass(icon, text){
-  const c = parseInt(icon);
-  const t = text || '';
-  if(t.includes('暴雨')||t.includes('大暴雨')||[312,313,314].includes(c)) return 'anim-rain-heavy';
-  if(t.includes('大雨')||[307,308,310,311].includes(c)) return 'anim-rain-heavy';
-  if(t.includes('雷阵雨')||t.includes('雷雨')||(c>=302&&c<=304)) return 'anim-thunder';
-  if(t.includes('中雨')||c===306) return 'anim-rain';
-  if(t.includes('小雨')||t.includes('阵雨')||[305,300,301,309].includes(c)) return 'anim-rain';
-  if(t.includes('雪')) return 'anim-snow';
-  if(t.includes('雾')||t.includes('霾')||(c>=500&&c<=502)) return 'anim-fog';
-  if(t.includes('阴')||c===104) return 'anim-overcast';
-  if(t.includes('多云')||(c>=101&&c<=103)||t.includes('少云')||t.includes('晴间多云')) return 'anim-cloudy';
+// skycon → 动画 class
+function getAnimClass(skycon){
+  if(skycon.includes('CLEAR')) return 'anim-sunny';
+  if(skycon.includes('PARTLY_CLOUDY')) return 'anim-cloudy';
+  if(skycon === 'CLOUDY' || skycon === 'OVERCAST') return 'anim-overcast';
+  if(skycon.includes('HAZE') || skycon === 'FOG') return 'anim-fog';
+  if(skycon.includes('HEAVY_RAIN') || skycon.includes('STORM_RAIN')) return 'anim-rain-heavy';
+  if(skycon.includes('MODERATE_RAIN') || skycon.includes('THUNDER')) return 'anim-thunder';
+  if(skycon.includes('RAIN')) return 'anim-rain';
+  if(skycon.includes('SNOW')) return 'anim-snow';
   return 'anim-sunny';
 }
 
+/* ================================================================
+   构建动画 HTML
+   ================================================================ */
 function buildAnimHTML(cls){
   let h = '';
   if(cls === 'anim-sunny'){ h = '<div class="sun"></div>'; for(let i=0;i<8;i++) h+='<div class="ray"></div>'; }
@@ -730,25 +312,219 @@ function buildAnimHTML(cls){
   return '<div class="weather-anim '+cls+'">'+h+'</div>';
 }
 
-function setAnim(id, icon, text){
+function setAnim(id, skycon){
   const el = document.getElementById(id);
   if(!el) return;
-  el.innerHTML = buildAnimHTML(getAnimClass(icon, text));
+  el.innerHTML = buildAnimHTML(getAnimClass(skycon));
 }
 
-/* ---------- 错误 ---------- */
+/* ================================================================
+   数据加载
+   ================================================================ */
+async function fetchAPI(endpoint){
+  const url = PROXY_BASE + '/' + LOCATION + '/' + endpoint + '.json';
+  try {
+    const resp = await fetch(url);
+    if(!resp.ok) return {error: 'HTTP ' + resp.status};
+    return await resp.json();
+  } catch(e){
+    return {error: '网络错误: ' + (e.message || '请检查代理是否在线')};
+  }
+}
+
+async function loadAllWeather(){
+  // 彩云天气 weather.json 一次返回所有数据：实时、分钟级降雨、逐小时、逐日
+  const data = await fetchAPI('weather');
+
+  if(data && data.status === 'ok'){
+    const result = data.result;
+    if(!result){
+      showError('数据解析失败', 'API 返回了空数据，请稍后再试。');
+      return;
+    }
+    renderCurrent(result.realtime);
+    renderTodayTom(result.daily);
+    renderWeek(result.daily);
+    renderRain(result.minutely);
+    updateTime(result);
+  } else {
+    const errMsg = data?.error || data?.error_message || 'API 返回异常';
+    showError('天气数据获取失败', errMsg + '<br><br>💡 请确认代理 Worker 正常运行：<br><code>' + PROXY_BASE + '/</code>');
+  }
+}
+
+/* ================================================================
+   渲染各模块
+   ================================================================ */
+
+function renderCurrent(realtime){
+  if(!realtime) return;
+  document.getElementById('tempNow').textContent = Math.round(realtime.temperature) || '--';
+  document.getElementById('weatherDesc').textContent = SKYCON_MAP[realtime.skycon] || realtime.skycon || '--';
+  document.getElementById('feelsLike').textContent = realtime.apparent_temperature ? '体感 ' + Math.round(realtime.apparent_temperature) + '°C' : '';
+  setAnim('weatherAnim', realtime.skycon || 'CLEAR_DAY');
+  // 同时更新湿度、风力
+  const feelsEl = document.getElementById('feelsLike');
+  if(feelsEl && realtime.humidity){
+    const windSpeed = realtime.wind?.speed || 0;
+    feelsEl.textContent += ' · 湿度 ' + Math.round(realtime.humidity * 100) + '%';
+    if(windSpeed > 0) feelsEl.textContent += ' · 风力 ' + windSpeed + ' 级';
+  }
+}
+
+function renderTodayTom(daily){
+  if(!daily) return;
+  const temp = daily.temperature;
+  const skycon = daily.skycon;
+  if(!temp || temp.length < 2) return;
+  // 今天
+  document.getElementById('todayHigh').textContent = Math.round(temp[0].max) || '--';
+  document.getElementById('todayLow').textContent = Math.round(temp[0].min) || '--';
+  if(skycon && skycon.length > 0){
+    document.getElementById('todayIcon').textContent = getEmoji(skycon[0].value);
+    document.getElementById('todayDesc').textContent = SKYCON_MAP[skycon[0].value] || '--';
+  }
+  // 明天
+  document.getElementById('tomorrowHigh').textContent = Math.round(temp[1].max) || '--';
+  document.getElementById('tomorrowLow').textContent = Math.round(temp[1].min) || '--';
+  if(skycon && skycon.length > 1){
+    document.getElementById('tomorrowIcon').textContent = getEmoji(skycon[1].value);
+    document.getElementById('tomorrowDesc').textContent = SKYCON_MAP[skycon[1].value] || '--';
+  }
+}
+
+function renderWeek(daily){
+  if(!daily) return;
+  const temp = daily.temperature;
+  const skycon = daily.skycon;
+  if(!temp || temp.length === 0) return;
+  const weekNames = ['周日','周一','周二','周三','周四','周五','周六'];
+  const today = new Date(new Date().getTime() + 8*3600000); // UTC+8
+  const todayStr = today.toISOString().slice(0,10);
+  let html = '<div class="week-grid">';
+  for(let i = 0; i < Math.min(temp.length, 7); i++){
+    const d = new Date(temp[i].date + 'T00:00:00+08:00');
+    const dow = d.getDay();
+    let label = weekNames[dow];
+    if(temp[i].date === todayStr) label = '今天';
+    else if(i === 1) label = '明天';
+    else if(i === 2) label = '后天';
+    const sk = skycon && skycon[i] ? skycon[i].value : '';
+    html += '<div class="week-row">' +
+      '<div class="day-name">' + label + '</div>' +
+      '<div class="day-icon-small">' + getEmoji(sk) + '</div>' +
+      '<div class="day-temps-small"><span class="high">' + Math.round(temp[i].max) + '°</span><span class="low">' + Math.round(temp[i].min) + '°</span></div>' +
+      '<div class="day-desc-small">' + (SKYCON_MAP[sk] || '') + '</div></div>';
+  }
+  html += '</div>';
+  document.getElementById('weekForecast').innerHTML = html;
+}
+
+/* ================================================================
+   两小时降雨分析
+   ================================================================ */
+function renderRain(minutely){
+  const container = document.getElementById('rainContent');
+  if(!minutely){
+    container.innerHTML = '<div class="rain-summary no-rain">☀️ 暂无降雨数据</div>';
+    return;
+  }
+  const desc = minutely.description || '';
+  const arr = minutely.precipitation_2h;
+  if(!arr || !Array.isArray(arr) || arr.length === 0){
+    container.innerHTML = '<div class="rain-summary no-rain">☀️ 暂无降雨数据</div>';
+    return;
+  }
+  // 检查是否有降雨
+  const hasRain = arr.some(v => parseFloat(v) > 0.02);
+  if(!hasRain){
+    container.innerHTML = '<div class="rain-summary no-rain">☀️ 未来两小时内无降雨</div>';
+    return;
+  }
+  const events = analyzeRainEvents(arr);
+  let html = '<div class="rain-summary has-rain">🌧 未来两小时有降雨</div>';
+  if(desc) html = '<div style="font-size:1.1rem;text-align:center;color:var(--text-light);margin-bottom:12px">' + desc + '</div>' + html;
+  html += '<div class="rain-timeline">';
+  for(const e of events) html += e;
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+function rainLevel(v){
+  if(v <= 0.1) return '小雨';
+  if(v <= 0.35) return '中雨';
+  if(v <= 0.8) return '大雨';
+  return '暴雨';
+}
+
+function analyzeRainEvents(arr){
+  const events = [];
+  let started = false, curInt = '', firstMin = 0;
+  const icons = {'小雨':'🌦','中雨':'🌧','大雨':'🌧','暴雨':'⛈'};
+  for(let i = 0; i < arr.length; i++){
+    const v = parseFloat(arr[i]);
+    const min = i * 5; // 彩云 2h 数据是每 5 分钟
+    if(v > 0.02 && !started){
+      started = true;
+      curInt = rainLevel(v);
+      firstMin = min;
+      const t = min === 0 ? '现在开始下' + curInt : min + '分钟后开始下' + curInt;
+      events.push('<div class="rain-event"><span class="drop-icon">'+(icons[curInt]||'🌧')+'</span><span class="time">'+(min||'现在')+'</span><span class="desc">'+t+'</span></div>');
+    }
+    if(started && v > 0.02){
+      const ni = rainLevel(v);
+      if(ni !== curInt){
+        const t = min + '分钟后雨势转为' + ni;
+        events.push('<div class="rain-event"><span class="drop-icon">'+(icons[ni]||'🌧')+'</span><span class="time">'+min+'分钟</span><span class="desc">'+t+'</span></div>');
+        curInt = ni;
+      }
+    }
+    if(started && v <= 0.02 && i+1 < arr.length && parseFloat(arr[i+1]) <= 0.02){
+      const t = min + '分钟后雨停';
+      events.push('<div class="rain-event"><span class="drop-icon">☀️</span><span class="time">'+min+'分钟</span><span class="desc">'+t+'</span></div>');
+      started = false;
+      break;
+    }
+  }
+  if(started) events.push('<div class="rain-event"><span class="drop-icon">☂️</span><span class="time">2小时</span><span class="desc">两小时内雨不会停，出门记得带伞</span></div>');
+  return events;
+}
+
+/* ================================================================
+   更新时间 & 错误
+   ================================================================ */
+function updateTime(result){
+  const now = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('updateTimeDisplay').textContent =
+    '数据更新：' + now.getFullYear() + '-' + pad(now.getMonth()+1) + '-' + pad(now.getDate()) +
+    ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds());
+}
+
 function showError(title, detail){
   const c = document.getElementById('weather-container');
-  if(c) c.innerHTML += '<div class="error-card fade-in"><div class="err-icon">⚠️</div><div class="err-title">'+title+'</div><div class="err-detail">'+detail+'</div></div>';
+  if(c){
+    c.innerHTML = '<div class="error-card fade-in">' +
+      '<div class="err-icon">⚠️</div>' +
+      '<div class="err-title">' + title + '</div>' +
+      '<div class="err-detail">' + detail + '</div>' +
+      '<button class="retry-btn" onclick="location.reload()">🔄 刷新重试</button></div>';
+  }
 }
 
-/* ---------- 自动刷新 ---------- */
+/* ================================================================
+   启动
+   ================================================================ */
+function init(){
+  document.getElementById('weather-container').style.display = 'block';
+  loadAllWeather();
+}
+
 function autoRefresh(){
-  setInterval(() => { if(isKeySet()) loadAllWeather(); }, 30*60*1000);
+  setInterval(loadAllWeather, 30 * 60 * 1000);
 }
 
-/* ---------- 启动 ---------- */
-document.addEventListener('DOMContentLoaded', function(){ initSetup(); autoRefresh(); });
+document.addEventListener('DOMContentLoaded', function(){ init(); autoRefresh(); });
 </script>
 </body>
 </html>
